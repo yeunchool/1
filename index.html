@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>예은교회 기도수첩</title>
+  <!-- 프리텐다드 폰트 적용 (프리미엄 한국어 타이포그래피) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="예은교회 성도님들을 위한 로컬 로깅 및 응답 체크식 프리미엄 기도수첩 애플리케이션">
+</head>
+<body>
+
+  <!-- 스크롤 감지 및 One UI Collapsible 헤더 영역 -->
+  <header class="oneui-header">
+    <div class="header-large" id="headerLarge">
+      <div class="header-subtitle">예은교회</div>
+      <h1 class="header-title">기도수첩</h1>
+      <div class="header-summary" id="headerSummary">기도 중 0건 • 응답 완료 0건</div>
+    </div>
+    <div class="header-compact" id="headerCompact">
+      <h2 class="compact-title">예은교회 기도수첩</h2>
+    </div>
+  </header>
+
+  <!-- 메인 스크롤 콘텐츠 컨테이너 -->
+  <main class="main-content" id="mainContent">
+
+    <!-- 탭 1: 성도별 보기 -->
+    <section id="viewSaints" class="app-view active">
+      <div class="section-actions-row">
+        <h3 class="section-title">성도 목록</h3>
+        <button class="btn btn-secondary btn-small" id="btnOpenAddSaint">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          성도 등록
+        </button>
+      </div>
+
+      <div class="search-bar-container">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchSaintInput" placeholder="성도 이름 검색...">
+          <button class="clear-search-btn" id="btnClearSearchSaint" style="display: none;">&times;</button>
+        </div>
+      </div>
+
+      <!-- 성도 목록 카드 그리드 -->
+      <div class="saints-grid" id="saintsGrid">
+        <!-- JS로 동적 생성됨 -->
+      </div>
+    </section>
+
+    <!-- 탭 2: 전체 타임라인 -->
+    <section id="viewTimeline" class="app-view">
+      <div class="section-actions-row">
+        <h3 class="section-title">기도 피드</h3>
+        <button class="btn btn-primary btn-small" id="btnOpenAddPrayer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          기도 올리기
+        </button>
+      </div>
+
+      <!-- 검색 및 다중 조건 필터 영역 -->
+      <div class="filter-panel">
+        <div class="search-input-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchTimelineInput" placeholder="이름 또는 기도제목 검색...">
+          <button class="clear-search-btn" id="btnClearSearchTimeline" style="display: none;">&times;</button>
+        </div>
+
+        <div class="filter-pills-scroll">
+          <div class="filter-pills" id="filterPillsStatus">
+            <button class="pill active" data-status="all">전체</button>
+            <button class="pill" data-status="praying">🙏 기도 중</button>
+            <button class="pill" data-status="answered">✨ 응답 완료</button>
+          </div>
+        </div>
+
+        <div class="filter-pills-scroll">
+          <div class="filter-pills" id="filterPillsCategory">
+            <button class="pill active" data-category="all">모든 주제</button>
+            <button class="pill" data-category="church">⛪ 예배/교회</button>
+            <button class="pill" data-category="family">🏡 가정/가족</button>
+            <button class="pill" data-category="health">🩺 건강/치유</button>
+            <button class="pill" data-category="personal">🌱 개인/영적</button>
+            <button class="pill" data-category="mission">📢 전도/선교</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 타임라인 리스트 -->
+      <div class="timeline-list" id="timelineList">
+        <!-- JS로 동적 생성됨 -->
+      </div>
+    </section>
+
+    <!-- 탭 3: 설정 & 백업 -->
+    <section id="viewSettings" class="app-view">
+      <h3 class="section-title">설정 및 데이터 관리</h3>
+      
+      <div class="settings-card">
+        <div class="settings-item">
+          <div class="settings-info">
+            <div class="settings-name">테마 및 다크 모드</div>
+            <div class="settings-desc" id="themeDesc">시스템 설정에 맞춰 자동으로 바뀝니다</div>
+          </div>
+          <button class="btn btn-secondary btn-icon-only" id="btnToggleTheme" aria-label="테마 전환">
+            <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h4 class="settings-group-title">데이터 백업 및 이전</h4>
+        <p class="settings-warning-text">
+          ⚠️ 모든 데이터는 현재 기기의 웹 브라우저(로컬 스토리지)에만 저장됩니다. 
+          스마트폰 교체, 브라우저 캐시 삭제 전에 반드시 백업 파일(.json)을 생성해 안전한 곳에 저장해 주세요.
+        </p>
+        <div class="settings-buttons">
+          <button class="btn btn-primary" id="btnExportData">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            기도제목 내보내기 (JSON 백업)
+          </button>
+          
+          <label for="importFile" class="btn btn-secondary" style="display: inline-flex; align-items: center; justify-content: center; cursor: pointer; text-align: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <span style="margin-left: 8px;">기도제목 가져오기 (JSON 복원)</span>
+          </label>
+          <input type="file" id="importFile" accept=".json" style="display: none;">
+        </div>
+      </div>
+
+      <div class="settings-card danger-card">
+        <h4 class="settings-group-title" style="color: var(--color-danger);">초기화</h4>
+        <p class="settings-warning-text" style="color: var(--color-text-secondary);">
+          이 기기에 저장된 모든 성도 정보와 기도 제목이 영구적으로 지워지며, 되돌릴 수 없습니다. 
+        </p>
+        <button class="btn btn-danger" id="btnClearData">
+          모든 데이터 완전 삭제
+        </button>
+      </div>
+
+      <div class="app-version-info">
+        <div class="app-logo-mark">⛪</div>
+        <div class="app-version-title">예은교회 기도수첩 모바일</div>
+        <div class="app-version-num">버전 1.0.0 (삼성 One UI 테마 적용)</div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Action Button (성도별/타임라인에 따라 액션 분기) -->
+  <button class="fab-btn" id="fabAdd" aria-label="추가">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+  </button>
+
+  <!-- 하단 탭 네비게이션 바 -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="saints">
+      <div class="nav-icon-wrapper">
+        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+      </div>
+      <span class="nav-label">성도별</span>
+    </button>
+    <button class="nav-item" data-tab="timeline">
+      <div class="nav-icon-wrapper">
+        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      </div>
+      <span class="nav-label">타임라인</span>
+    </button>
+    <button class="nav-item" data-tab="settings">
+      <div class="nav-icon-wrapper">
+        <svg class="nav-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </div>
+      <span class="nav-label">설정</span>
+    </button>
+  </nav>
+
+  <!-- ==================== 바텀 시트 및 모달 레이어 ==================== -->
+
+  <!-- 1. 성도 등록 바텀 시트 -->
+  <div class="bottom-sheet-overlay" id="overlayAddSaint">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">새 성도 등록</h3>
+        <button class="sheet-close-btn" id="btnCloseAddSaint">&times;</button>
+      </div>
+      <div class="sheet-content">
+        <form id="formAddSaint">
+          <div class="input-group">
+            <label for="saintName" class="input-label">성도 이름</label>
+            <input type="text" id="saintName" class="form-input" placeholder="이름을 입력해 주세요 (예: 김예은)" required>
+          </div>
+          <div class="input-group">
+            <label for="saintPhone" class="input-label">연락처 (선택)</label>
+            <input type="tel" id="saintPhone" class="form-input" placeholder="010-0000-0000">
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top: 16px;">등록 완료</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 기도제목 추가 바텀 시트 -->
+  <div class="bottom-sheet-overlay" id="overlayAddPrayer">
+    <div class="bottom-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 class="sheet-title">새 기도제목 등록</h3>
+        <button class="sheet-close-btn" id="btnCloseAddPrayer">&times;</button>
+      </div>
+      <div class="sheet-content">
+        <form id="formAddPrayer">
+          <div class="input-group" id="targetSaintSelectWrapper">
+            <label for="prayerTargetSaint" class="input-label">기도의 주체 (성도)</label>
+            <select id="prayerTargetSaint" class="form-input select-input" required>
+              <option value="" disabled selected>성도를 선택해 주세요</option>
+              <!-- JS로 성도 목록 로딩 -->
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="prayerContent" class="input-label">기도 제목 내용</label>
+            <textarea id="prayerContent" class="form-input textarea-input" placeholder="구체적인 기도제목을 기록해 보세요" rows="4" required></textarea>
+          </div>
+          <div class="input-group">
+            <label class="input-label">기도 종류 (카테고리)</label>
+            <div class="category-grid-select" id="categoryGridSelect">
+              <label class="cat-select-card" data-cat="church">
+                <input type="radio" name="prayerCategory" value="church" checked>
+                <span class="cat-icon">⛪</span>
+                <span class="cat-name">예배/교회</span>
+              </label>
+              <label class="cat-select-card" data-cat="family">
+                <input type="radio" name="prayerCategory" value="family">
+                <span class="cat-icon">🏡</span>
+                <span class="cat-name">가정/가족</span>
+              </label>
+              <label class="cat-select-card" data-cat="health">
+                <input type="radio" name="prayerCategory" value="health">
+                <span class="cat-icon">🩺</span>
+                <span class="cat-name">건강/치유</span>
+              </label>
+              <label class="cat-select-card" data-cat="personal">
+                <input type="radio" name="prayerCategory" value="personal">
+                <span class="cat-icon">🌱</span>
+                <span class="cat-name">개인/영적</span>
+              </label>
+              <label class="cat-select-card" data-cat="mission">
+                <input type="radio" name="prayerCategory" value="mission">
+                <span class="cat-icon">📢</span>
+                <span class="cat-name">전도/선교</span>
+              </label>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full" style="margin-top: 16px;">기도 올리기</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 성도 상세 및 해당 성도의 기도 리스트 뷰 모달 (바텀 시트 형식) -->
+  <div class="bottom-sheet-overlay" id="overlaySaintDetail">
+    <div class="bottom-sheet large-sheet">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <div>
+          <div class="detail-subtitle">성도 정보</div>
+          <h3 class="sheet-title" id="detailSaintName">김예은 성도님</h3>
+        </div>
+        <button class="sheet-close-btn" id="btnCloseSaintDetail">&times;</button>
+      </div>
+      <div class="sheet-content" style="max-height: 75vh; overflow-y: auto;">
+        
+        <!-- 성도 서머리 배지 -->
+        <div class="saint-detail-meta-box">
+          <div class="meta-item">
+            <span class="meta-val" id="detailTotalCount">0</span>
+            <span class="meta-lbl">전체 기도</span>
+          </div>
+          <div class="meta-item border-left">
+            <span class="meta-val color-primary" id="detailPrayingCount">0</span>
+            <span class="meta-lbl">기도 중</span>
+          </div>
+          <div class="meta-item border-left">
+            <span class="meta-val color-success" id="detailAnsweredCount">0</span>
+            <span class="meta-lbl">응답 완료</span>
+          </div>
+        </div>
+
+        <div class="detail-actions-row">
+          <h4 class="detail-section-title">기도 수첩</h4>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-secondary btn-small" id="btnDetailAddPrayer">
+              + 기도 추가
+            </button>
+            <button class="btn btn-danger-outline btn-small" id="btnDeleteSaint">
+              성도 삭제
+            </button>
+          </div>
+        </div>
+
+        <!-- 성도 개별 기도 리스트 -->
+        <div class="saint-prayer-list" id="saintPrayerList">
+          <!-- JS로 동적 생성됨 -->
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 토스트 팝업 (One UI 스타일 하단 알림) -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- JavaScript 연동 -->
+  <script src="app.js"></script>
+</body>
+</html>

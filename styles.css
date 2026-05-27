@@ -1,0 +1,1229 @@
+/* ==========================================================================
+   예은교회 기도수첩 - 삼성 One UI 테마 스타일시트 (styles.css)
+   ========================================================================== */
+
+/* 1. 디자인 시스템 토큰 & CSS 변수 정의 */
+:root {
+  --font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+  
+  /* 라이트 테마 변수 */
+  --color-bg-system: #F2F2F7;
+  --color-bg-card: #FFFFFF;
+  --color-bg-input: #F4F4F9;
+  --color-border: #E5E5EA;
+  --color-text-primary: #1C1C1E;
+  --color-text-secondary: #8E8E93;
+  --color-text-tertiary: #AEAEB2;
+  
+  --color-primary: #007AFF;      /* 삼성 블루 */
+  --color-primary-light: #E1F0FF;
+  --color-success: #34C759;      /* 응답 완료 초록 */
+  --color-success-light: #E3FBE9;
+  --color-danger: #FF3B30;       /* 위험/삭제 빨강 */
+  --color-danger-light: #FFEBEA;
+  
+  /* 카테고리 소프트 컬러 */
+  --cat-church-bg: #E3F2FD;
+  --cat-church-fg: #0D47A1;
+  --cat-family-bg: #E8F5E9;
+  --cat-family-fg: #1B5E20;
+  --cat-health-bg: #FCE4EC;
+  --cat-health-fg: #C2185B;
+  --cat-personal-bg: #F3E5F5;
+  --cat-personal-fg: #4A148C;
+  --cat-mission-bg: #FFF3E0;
+  --cat-mission-fg: #E65100;
+  
+  /* 그림자 & 라운드 값 */
+  --radius-card: 24px;
+  --radius-button: 16px;
+  --radius-input: 12px;
+  --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.06);
+  --shadow-fab: 0 8px 24px rgba(0, 122, 255, 0.3);
+  --shadow-nav: 0 -4px 16px rgba(0, 0, 0, 0.04);
+  --transition-normal: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-elastic: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* 스크롤 여백용 가상 높이 */
+  --header-height-large: 190px;
+  --header-height-compact: 64px;
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* 다크 테마 변수 (미디어 쿼리 및 클래스 제어 통합) */
+[data-theme="dark"] {
+  --color-bg-system: #000000;
+  --color-bg-card: #1C1C1E;
+  --color-bg-input: #2C2C2E;
+  --color-border: #38383A;
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #AEAEB2;
+  --color-text-tertiary: #636366;
+  
+  --color-primary: #3F8CFF;
+  --color-primary-light: #1A2E4C;
+  --color-success: #30D158;
+  --color-success-light: #133D1C;
+  --color-danger: #FF453A;
+  --color-danger-light: #4A1211;
+  
+  --cat-church-bg: #112846;
+  --cat-church-fg: #90CAF9;
+  --cat-family-bg: #123118;
+  --cat-family-fg: #A5D6A7;
+  --cat-health-bg: #3E1624;
+  --cat-health-fg: #F48FB1;
+  --cat-personal-bg: #2C1A3A;
+  --cat-personal-fg: #CE93D8;
+  --cat-mission-bg: #3A2312;
+  --cat-mission-fg: #FFCC80;
+
+  --shadow-subtle: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-nav: 0 -4px 16px rgba(0, 0, 0, 0.5);
+}
+
+/* 2. 전역 스타일링 & 리셋 */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent; /* 터치 피드백 잔상 제거 */
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--color-bg-system);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  overflow-x: hidden;
+  padding-bottom: calc(76px + var(--safe-area-bottom)); /* 하단 네비 영역 패딩 */
+}
+
+/* 스크롤바 숨기기 (One UI의 미니멀 감성) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   3. One UI Collapsible Header 스타일링
+   ========================================================================== */
+.oneui-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 90;
+  background-color: var(--color-bg-system);
+  transition: var(--transition-normal);
+  border-bottom: 1px solid transparent;
+}
+
+/* 대형 타이틀 영역 (초기 상태) */
+.header-large {
+  padding: 44px 24px 20px 24px;
+  height: var(--header-height-large);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: var(--transition-normal);
+}
+
+.header-subtitle {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+.header-title {
+  font-size: 34px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.header-summary {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  margin-top: 6px;
+  opacity: 0.85;
+}
+
+/* 소형 축소 타이틀 영역 (스크롤 상태) */
+.header-compact {
+  height: var(--header-height-compact);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  transition: var(--transition-normal);
+}
+
+.compact-title {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+/* 스크롤 다운 시 적용되는 클래스 */
+.oneui-header.scrolled {
+  box-shadow: var(--shadow-subtle);
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.oneui-header.scrolled .header-large {
+  opacity: 0;
+  height: var(--header-height-compact);
+  padding: 0;
+  pointer-events: none;
+  transform: translateY(-20px);
+}
+
+.oneui-header.scrolled .header-compact {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 메인 스크롤 콘텐츠 간격 잡기 */
+.main-content {
+  padding: calc(var(--header-height-large) + 12px) 20px 24px 20px;
+  max-width: 640px;
+  margin: 0 auto;
+  min-height: 80vh;
+  transition: padding 0.3s ease;
+}
+
+/* ==========================================================================
+   4. 버튼 & 입력창 공통 컴포넌트
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-family);
+  font-size: 15px;
+  font-weight: 700;
+  padding: 14px 24px;
+  border-radius: var(--radius-button);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition-elastic);
+  gap: 8px;
+}
+
+.btn:active {
+  transform: scale(0.96);
+  opacity: 0.9;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover {
+  background-color: #0066D6;
+}
+
+.btn-secondary {
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+}
+.btn-secondary:hover {
+  background-color: var(--color-border);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: #FFFFFF;
+}
+.btn-danger:hover {
+  background-color: #E03126;
+}
+
+.btn-danger-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--color-danger);
+  color: var(--color-danger);
+}
+.btn-danger-outline:hover {
+  background-color: var(--color-danger-light);
+}
+
+.btn-small {
+  padding: 8px 14px;
+  font-size: 13px;
+  border-radius: 10px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.btn-icon-only {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* 폼 인풋 스타일 */
+.input-group {
+  margin-bottom: 20px;
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+  padding-left: 4px;
+}
+
+.form-input {
+  width: 100%;
+  font-family: var(--font-family);
+  font-size: 15px;
+  padding: 14px 16px;
+  border-radius: var(--radius-input);
+  border: 1.5px solid transparent;
+  background-color: var(--color-bg-input);
+  color: var(--color-text-primary);
+  outline: none;
+  transition: var(--transition-normal);
+}
+
+.form-input:focus {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg-card);
+  box-shadow: 0 0 0 4px var(--color-primary-light);
+}
+
+.textarea-input {
+  resize: none;
+}
+
+.select-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%238E8E93' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 18px;
+  padding-right: 40px;
+}
+
+/* ==========================================================================
+   5. 메인 레이아웃 및 탭 뷰 처리
+   ========================================================================== */
+.app-view {
+  display: none;
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.app-view.active {
+  display: block;
+}
+
+.section-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* 검색 바 레이아웃 */
+.search-bar-container {
+  margin-bottom: 20px;
+}
+
+.search-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-input-wrapper input {
+  width: 100%;
+  font-family: var(--font-family);
+  font-size: 15px;
+  padding: 14px 44px 14px 40px;
+  border-radius: var(--radius-card);
+  border: none;
+  background-color: var(--color-bg-card);
+  color: var(--color-text-primary);
+  outline: none;
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition-normal);
+}
+
+.search-input-wrapper input:focus {
+  box-shadow: var(--shadow-card);
+  background-color: var(--color-bg-card);
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-secondary);
+  pointer-events: none;
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  font-size: 14px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   6. 탭 1: 성도 카드 목록 레이아웃 (Grid & Cards)
+   ========================================================================== */
+.saints-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 400px) {
+  .saints-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.saint-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-subtle);
+  cursor: pointer;
+  transition: var(--transition-elastic);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 140px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid transparent;
+}
+
+.saint-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-border);
+}
+
+.saint-card:active {
+  transform: scale(0.97);
+}
+
+.saint-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.saint-card-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.saint-card-name {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  margin-bottom: 4px;
+}
+
+.saint-card-phone {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.saint-card-stats {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.saint-stat-pill {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background-color: var(--color-bg-system);
+  color: var(--color-text-secondary);
+}
+
+.saint-stat-pill.praying {
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.saint-stat-pill.answered {
+  color: var(--color-success);
+  background-color: var(--color-success-light);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.empty-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+/* ==========================================================================
+   7. 탭 2: 전체 타임라인 레이아웃 (Timeline List)
+   ========================================================================== */
+.filter-panel {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-panel .search-input-wrapper input {
+  box-shadow: none;
+  background-color: var(--color-bg-system);
+}
+
+/* 가로 스크롤 가능한 필터 태그 */
+.filter-pills-scroll {
+  width: 100%;
+  overflow-x: auto;
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+.filter-pills-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-pills {
+  display: inline-flex;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-family);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 20px;
+  border: none;
+  background-color: var(--color-bg-system);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.pill:active {
+  transform: scale(0.95);
+}
+
+.pill.active {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* 타임라인 카드 피드 */
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prayer-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition-normal);
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+
+.prayer-card:hover {
+  box-shadow: var(--shadow-card);
+  border-color: var(--color-border);
+}
+
+.prayer-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prayer-user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prayer-avatar-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-bg-system);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.prayer-user-name {
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.prayer-date {
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+}
+
+.prayer-card-body {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--color-text-primary);
+  word-break: break-all;
+}
+
+/* 응답 완료 시 취소선 및 투명도 처리 */
+.prayer-card.answered-state .prayer-card-body {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+}
+
+.prayer-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+}
+
+/* 카테고리 칩 */
+.cat-chip {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.cat-chip.church { background-color: var(--cat-church-bg); color: var(--cat-church-fg); }
+.cat-chip.family { background-color: var(--cat-family-bg); color: var(--cat-family-fg); }
+.cat-chip.health { background-color: var(--cat-health-bg); color: var(--cat-health-fg); }
+.cat-chip.personal { background-color: var(--cat-personal-bg); color: var(--cat-personal-fg); }
+.cat-chip.mission { background-color: var(--cat-mission-bg); color: var(--cat-mission-fg); }
+
+/* 삼성 스타일의 쫀득한 원 UI 토글 스위치 */
+.switch-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.switch-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.prayer-card.answered-state .switch-label {
+  color: var(--color-success);
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 52px;
+  height: 28px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: var(--color-border);
+  transition: var(--transition-elastic);
+  border-radius: 34px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 22px;
+  width: 22px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #FFFFFF;
+  transition: var(--transition-elastic);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+input:checked + .slider {
+  background-color: var(--color-success);
+}
+
+input:checked + .slider:before {
+  transform: translateX(24px);
+}
+
+/* 삭제/수정 팝오버 액션 */
+.prayer-item-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-icon-btn {
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-normal);
+}
+
+.action-icon-btn:hover {
+  background-color: var(--color-bg-system);
+  color: var(--color-text-primary);
+}
+
+.action-icon-btn.delete:hover {
+  color: var(--color-danger);
+  background-color: var(--color-danger-light);
+}
+
+/* ==========================================================================
+   8. 탭 3: 설정 및 데이터 백업 (Settings Page)
+   ========================================================================== */
+.settings-card {
+  background-color: var(--color-bg-card);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: 16px;
+}
+
+.settings-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.settings-name {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.settings-desc {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.settings-group-title {
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.settings-warning-text {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.settings-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.danger-card {
+  border: 1px solid var(--color-danger-light);
+}
+
+.app-version-info {
+  text-align: center;
+  padding: 32px 0 16px 0;
+  color: var(--color-text-tertiary);
+}
+
+.app-logo-mark {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.app-version-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.app-version-num {
+  font-size: 11px;
+}
+
+/* ==========================================================================
+   9. Floating Action Button (FAB)
+   ========================================================================== */
+.fab-btn {
+  position: fixed;
+  bottom: calc(84px + var(--safe-area-bottom));
+  right: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 28px;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border: none;
+  box-shadow: var(--shadow-fab);
+  cursor: pointer;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-elastic);
+}
+
+.fab-btn:active {
+  transform: scale(0.9) rotate(45deg);
+}
+
+/* ==========================================================================
+   10. 하단 탭 네비게이션 바 (Bottom Navigation Bar)
+   ========================================================================== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: calc(64px + var(--safe-area-bottom));
+  background-color: var(--color-bg-card);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding-bottom: var(--safe-area-bottom);
+  z-index: 100;
+  box-shadow: var(--shadow-nav);
+}
+
+.nav-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: var(--transition-normal);
+  gap: 3px;
+}
+
+.nav-icon-wrapper {
+  padding: 4px 16px;
+  border-radius: 16px;
+  transition: var(--transition-normal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item.active .nav-icon-wrapper {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary);
+}
+
+.nav-item.active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.nav-label {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   11. 모바일 바텀 시트 & 상세 화면 레이아웃 (Bottom Sheets & Modals)
+   ========================================================================== */
+.bottom-sheet-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.4);
+  z-index: 120;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.bottom-sheet-overlay.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bottom-sheet {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: var(--color-bg-card);
+  border-radius: 28px 28px 0 0;
+  padding: 12px 20px calc(24px + var(--safe-area-bottom)) 20px;
+  box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.1);
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  max-width: 600px;
+  left: 50%;
+  transform: translate(-50%, 100%);
+}
+
+.bottom-sheet-overlay.open .bottom-sheet {
+  transform: translate(-50%, 0);
+}
+
+/* 바텀 시트 위쪽 핸들바 */
+.sheet-handle {
+  width: 36px;
+  height: 5px;
+  background-color: var(--color-border);
+  border-radius: 3px;
+  margin: 0 auto 16px auto;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.sheet-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sheet-close-btn {
+  border: none;
+  background: var(--color-bg-system);
+  color: var(--color-text-secondary);
+  font-size: 20px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: var(--transition-normal);
+}
+
+.sheet-close-btn:hover {
+  background-color: var(--color-border);
+  color: var(--color-text-primary);
+}
+
+.sheet-content {
+  padding-top: 4px;
+}
+
+/* 카테고리 그리드 선택 박스 */
+.category-grid-select {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 375px) {
+  .category-grid-select {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cat-select-card {
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-input);
+  padding: 10px 8px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: var(--transition-normal);
+}
+
+.cat-select-card input[type="radio"] {
+  display: none;
+}
+
+.cat-icon {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.cat-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+/* 라디오 버튼 선택 시 스타일링 */
+.cat-select-card[data-cat="church"]:has(input:checked) { border-color: var(--color-primary); background-color: var(--cat-church-bg); }
+.cat-select-card[data-cat="church"]:has(input:checked) .cat-name { color: var(--cat-church-fg); }
+
+.cat-select-card[data-cat="family"]:has(input:checked) { border-color: #34C759; background-color: var(--cat-family-bg); }
+.cat-select-card[data-cat="family"]:has(input:checked) .cat-name { color: var(--cat-family-fg); }
+
+.cat-select-card[data-cat="health"]:has(input:checked) { border-color: #FF2D55; background-color: var(--cat-health-bg); }
+.cat-select-card[data-cat="health"]:has(input:checked) .cat-name { color: var(--cat-health-fg); }
+
+.cat-select-card[data-cat="personal"]:has(input:checked) { border-color: #AF52DE; background-color: var(--cat-personal-bg); }
+.cat-select-card[data-cat="personal"]:has(input:checked) .cat-name { color: var(--cat-personal-fg); }
+
+.cat-select-card[data-cat="mission"]:has(input:checked) { border-color: #FF9500; background-color: var(--cat-mission-bg); }
+.cat-select-card[data-cat="mission"]:has(input:checked) .cat-name { color: var(--cat-mission-fg); }
+
+/* ==========================================================================
+   12. 성도 상세 바텀시트 구성 요소
+   ========================================================================== */
+.saint-detail-meta-box {
+  background-color: var(--color-bg-system);
+  border-radius: 16px;
+  display: flex;
+  padding: 16px 8px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.meta-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.meta-item.border-left {
+  border-left: 1px solid var(--color-border);
+}
+
+.meta-val {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.meta-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.color-success { color: var(--color-success); }
+.color-primary { color: var(--color-primary); }
+
+.detail-actions-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.detail-section-title {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.saint-prayer-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.detail-prayer-item {
+  background-color: var(--color-bg-system);
+  border-radius: 16px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detail-prayer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-prayer-body {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.detail-prayer-item.answered-state .detail-prayer-body {
+  text-decoration: line-through;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+}
+
+/* ==========================================================================
+   13. 토스트 팝업 알림 (One UI 스타일)
+   ========================================================================== */
+.toast-container {
+  position: fixed;
+  bottom: calc(90px + var(--safe-area-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 150;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  width: calc(100% - 40px);
+  max-width: 360px;
+}
+
+.toast {
+  background-color: rgba(30, 30, 32, 0.95);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 24px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  animation: slideUpToast 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards,
+             fadeOutToast 0.3s ease 2.2s forwards;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+[data-theme="dark"] .toast {
+  background-color: rgba(240, 240, 245, 0.96);
+  color: #1C1C1E;
+}
+
+/* ==========================================================================
+   14. 애니메이션 효과 (Keyframes)
+   ========================================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUpToast {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOutToast {
+  to { opacity: 0; transform: translateY(-8px); }
+}
